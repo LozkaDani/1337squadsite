@@ -19,7 +19,7 @@ body {
 
 body {
 	overflow: hidden;
-	background: #303438 url("../assets/background/background.jpg") center / cover fixed no-repeat;
+	background: #303438 url("../assets/background/3dsky.jpg") center / cover fixed no-repeat; /* потом секретка с r_3dsky 0 */
 	color: #292b2d;
 	font: 14px Tahoma, Arial, sans-serif;
 }
