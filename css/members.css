@@ -1,52 +1,103 @@
+* {
+	box-sizing: border-box;
+}
+
+html,
 body {
-    background-image: url('../assets/background/background.jpg');
-    background-size: cover;
-    background-attachment: fixed;
-
+	min-height: 100%;
+	margin: 0;
 }
 
-header {
-    text-align: center;
+body {
+	min-height: 100vh;
+	color: #e6e6e6;
+	background-color: #999b9e;
+	font: 16px Tahoma, Arial, sans-serif;
 }
 
-
-main p {
-    text-align: center;
-    font-size: 20px;
-    display: flex;
-    background-color: #F9F6EE;
-    border-radius: 100px;
-    padding: 6px;
-    margin: 12px 260px;
-
-    border: 1px solid #E5E7EB;
-    box-shadow: 5px 5px 0px 0px rgb(100 100 100 /*/ 0%*/);
+.profile-page {
+	display: flex;
+	width: min(340px, calc(100% - 32px));
+	min-height: 100vh;
+	flex-direction: column;
+	justify-content: center;
+	gap: 8px;
+	margin: 0 auto;
+	padding: 24px 0;
 }
 
+.profile-page header {
+	text-align: center;
+}
+
+.profile-page h1 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 400;
+}
+
+.profile-page main {
+	width: 100%;
+	margin: 0;
+}
+
+.profile-page p {
+	margin: 0 0 9px;
+	padding: 0;
+	color: #e6e6e6;
+	font-size: 17px;
+	line-height: 1.35;
+	text-align: center;
+}
+
+.profile-links {
+	display: grid;
+	gap: 3px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
 
 .stream_buttons {
-    display: flex;
-    justify-content: space-between;
-    background-color: #F9F6EE;
-    border-radius: 8px;
-    padding: 6px;
-    margin: 15px 600px;
-
-    border: 1px solid #E5E7EB;
-    box-shadow: 5px 5px 0px 0px rgb(100 100 100 /*/ 0%*/);
+	margin: 0;
+	background: #e1e2e3;
+	border: 1px solid #555759;
+	box-shadow: inset 1px 1px 0 #f7f7f7, inset -1px -1px 0 #a6a7a9;
 }
 
 .stream_buttons:hover {
-    background-color: #E5E7EB;
+	background: #f0f0f0;
 }
 
-a {
-    color: black;
-    text-decoration: none;
+.stream_buttons a {
+	display: flex;
+	min-height: 35px;
+	align-items: center;
+	gap: 10px;
+	padding: 4px 8px;
+	color: #454749;
+	text-decoration: none;
 }
 
-a:hover {
-    color: grey;
-    text-decoration: none;
+.stream_buttons a:hover {
+	color: #292b2d;
 }
 
+.stream_buttons a img:first-child {
+	width: 24px;
+	height: 24px;
+	object-fit: contain;
+}
+
+.stream_buttons a img:last-child {
+	width: 18px;
+	height: 18px;
+	margin-left: auto;
+	object-fit: contain;
+}
+
+@media (max-width: 360px) {
+	.profile-page {
+		width: calc(100% - 20px);
+	}
+}

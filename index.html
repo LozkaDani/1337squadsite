@@ -1,52 +1,98 @@
-<!DOCTYPE HTML>
-
+<!doctype html>
+<html lang="ru">
 <head>
-    <link rel="icon" type="image/x-icon" href="/assets/siteicon.ico">
-    <link rel="stylesheet" href="css/index.css">
-    <meta charset="UTF-8">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" type="image/x-icon" href="assets/siteicon.ico">
+	<link rel="stylesheet" href="css/index.css">
 	<title>1337 Squad Members</title>
 </head>
-
 <body>
-	<main>
-		<div class="background">
-		<nav id="members">
-			<h2>УЧАСТНИКИ 1337 СКВАДА</h2>
-			<ul>
-				<li><button class="wh1te">wh1teheaven1337</button></li>  <!--  style="position: absolute; left: 16%; top: 200%;" -->
-				<li><button class="d1stat">D1stat</button></li>
-				<li><button class="lozka_dani">Lozka_Dani</button></li>
-				<li><button class="skest357">skest357</button></li>
-				<li><button class="flickich_">flickich_</button></li>
-			</ul>
-		</nav>
-		<nav id="info">
-			<p><!-- Сборище даунов(перечернуто) людей разных лет, умов и скиллов --> 1337 Squad --- Компания из 6 человек. У каждого участника есть свой твич акк.</p>
-		</nav>
-		</div>
-		<nav id="background2">
-			<nav id="badudin">
-				<h1><span class="pashalka">ЛЕГЕНДА </span>ВСЕЯ СКВАДА</h1>
-				<button class="bduidan">.bduidan</button>
-			</nav>
-			<nav id="mark">
-				<p>Developed by Lozka_Dani, idea by bduidan</p>
-			</nav>
-		</nav>
+	<main class="desktop" id="desktop">
+		<section class="derma-window main-window" id="main-window" aria-label="1337 Squad">
+			<header class="window-titlebar" data-drag-handle>
+				<h1 class="window-title">1337 SQUAD</h1>
+				<div class="window-controls">
+					<button class="window-control inactive-control" type="button" aria-label="Свернуть" disabled>−</button>
+					<button class="window-control inactive-control" type="button" aria-label="Развернуть" disabled>□</button>
+					<button class="window-control close-control" id="close-main" type="button" aria-label="Закрыть окно">×</button>
+				</div>
+			</header>
+
+			<div class="window-content">
+				<div class="tab-strip" role="tablist" aria-label="Разделы">
+					<button class="derma-tab active-tab" id="members-tab" type="button" role="tab" aria-selected="true" aria-controls="members-panel" data-tab-target="members-panel">Участники</button>
+					<button class="derma-tab" id="coming-soon-tab" type="button" role="tab" aria-selected="false" aria-controls="coming-soon-panel" data-tab-target="coming-soon-panel">Coming Soon</button>
+				</div>
+
+				<section class="tab-panel members-panel" id="members-panel" role="tabpanel" aria-labelledby="members-tab" data-tab-panel>
+					<nav id="members" aria-label="Участники 1337 Squad">
+						<ul class="member-list">
+							<li>
+								<button class="member-button wh1te" type="button" data-member="riquma" data-profile="riquma.html" data-discord-id="000000000000000000">
+									<img class="member-avatar" src="assets/siteicon.ico" alt="">
+									<span>riquma</span>
+								</button>
+							</li>
+							<li>
+								<button class="member-button venykA_" type="button" data-member="venykA_" data-discord-id="000000000000000000">
+									<img class="member-avatar" src="assets/siteicon.ico" alt="">
+									<span>venykA_</span>
+								</button>
+							</li>
+							<li>
+								<button class="member-button lozka_dani" type="button" data-member="Lozka_Dani" data-profile="lozkadani.html" data-discord-id="000000000000000000">
+									<img class="member-avatar" src="assets/siteicon.ico" alt="">
+									<span>Lozka_Dani</span>
+								</button>
+							</li>
+							<li>
+								<button class="member-button skest357" type="button" data-member="skest357" data-discord-id="000000000000000000">
+									<img class="member-avatar" src="assets/siteicon.ico" alt="">
+									<span>skest357</span>
+								</button>
+							</li>
+							<li>
+								<button class="member-button flickich_" type="button" data-member="flickich_" data-discord-id="000000000000000000">
+									<img class="member-avatar" src="assets/siteicon.ico" alt="">
+									<span>flickich_</span>
+								</button>
+							</li>
+						</ul>
+					</nav>
+
+					<div class="legacy-content">
+						<nav id="info">
+							<p>1337 Squad --- Компания из 6 человек. У каждого участника есть свой твич акк.</p>
+						</nav>
+						<section id="background2" class="legend-card" aria-label="Легенда сквада">
+							<div class="legend-avatar-glow member-button" role="button" tabindex="0" data-member=".bduidan" aria-label="Открыть профиль .bduidan">
+								<img class="member-avatar legend-avatar" src="assets/icons/bduidan.png" alt=".bduidan">
+							</div>
+							<div class="legend-info">
+								<h2 class="legend-title">ЛЕГЕНДА ВСЕЯ СКВАДА</h2>
+								<p class="legend-desc">Редкое достижение (0.1%)</p>
+							</div>
+							<button class="derma-button bduidan member-button" type="button" data-member=".bduidan">.bduidan</button>
+						</section>
+						<footer id="mark">
+							<p>Developed by Lozka_Dani, riquma (нейронные связи))) idea by bduidan</p>
+						</footer>
+					</div>
+				</section>
+
+				<section class="tab-panel coming-soon-panel" id="coming-soon-panel" role="tabpanel" aria-labelledby="coming-soon-tab" data-tab-panel hidden>
+					<p>Coming Soon</p>
+				</section>
+			</div>
+		</section>
 	</main>
-	
-	<script src="./js/notpasxalka.js" defer></script>
+
+	<section class="closed-screen" id="closed-screen" aria-live="polite" hidden>
+		<p>Окно 1337 SQUAD закрыто.</p>
+		<button class="derma-button" id="reload-page" type="button">Обновить страницу</button>
+	</section>
+
 	<script src="./js/buttons.js" defer></script>
-	
-
-
 </body>
-
-
-
-
-
-
-
-
-
+</html>
