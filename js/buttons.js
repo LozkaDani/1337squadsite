@@ -127,19 +127,15 @@ document.querySelectorAll("[data-tab-target]").forEach((tab) => {
 	});
 });
 
-function openProfile(memberButton) {
-	const memberName = memberButton.dataset.member;
-	const profilePath = memberButton.dataset.profile;
-	const existingWindow = openProfiles.get(memberName);
-
-	if (existingWindow) {
-		bringToFront(existingWindow);
-		return;
-	}
-
+function openManagedWindow(windowKey, titleText, ariaLabel, content, {
+	referenceWindow = mainWindow,
+	resizable = true,
+	windowClass = "profile-window",
+	center = false
+} = {}) {
 	const profileWindow = document.createElement("section");
-	profileWindow.className = "derma-window profile-window";
-	profileWindow.setAttribute("aria-label", `Профиль ${memberName}`);
+	profileWindow.className = `derma-window ${windowClass}`;
+	profileWindow.setAttribute("aria-label", ariaLabel);
 
 	const titlebar = document.createElement("header");
 	titlebar.className = "window-titlebar";
@@ -147,7 +143,7 @@ function openProfile(memberButton) {
 
 	const title = document.createElement("h2");
 	title.className = "window-title";
-	title.textContent = memberName;
+	title.textContent = titleText;
 
 	const controls = document.createElement("div");
 	controls.className = "window-controls";
@@ -164,27 +160,74 @@ function openProfile(memberButton) {
 	const closeButton = document.createElement("button");
 	closeButton.className = "window-control close-control";
 	closeButton.type = "button";
-	closeButton.setAttribute("aria-label", `Закрыть профиль ${memberName}`);
+	closeButton.setAttribute("aria-label", `Закрыть окно ${titleText}`);
 	closeButton.textContent = "×";
 	controls.append(closeButton);
 	titlebar.append(title, controls);
 
+	let resizeHandle;
+	if (resizable) {
+		resizeHandle = document.createElement("button");
+		resizeHandle.className = "window-resize-handle";
+		resizeHandle.type = "button";
+		resizeHandle.setAttribute("aria-label", `Изменить размер окна ${titleText}`);
+		resizeHandle.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown ArrowLeft ArrowRight");
+		resizeHandle.title = "Тянуть для изменения размера; стрелки уменьшают или увеличивают";
+	}
+
+	profileWindow.append(titlebar, content);
+	if (resizeHandle) {
+		profileWindow.append(resizeHandle);
+	}
+	desktop.append(profileWindow);
+
+	let left;
+	let top;
+	if (center) {
+		left = (window.innerWidth - profileWindow.offsetWidth) / 2;
+		top = (window.innerHeight - profileWindow.offsetHeight) / 2;
+	} else {
+		const referenceBounds = referenceWindow.getBoundingClientRect();
+		const offset = openProfiles.size * 44;
+		left = Math.min(referenceBounds.left + 38, window.innerWidth - profileWindow.offsetWidth - 8);
+		top = Math.min(referenceBounds.top + 160 + offset, window.innerHeight - profileWindow.offsetHeight - 8);
+	}
+	profileWindow.style.left = `${Math.max(8, left)}px`;
+	profileWindow.style.top = `${Math.max(8, top)}px`;
+
+	openProfiles.set(windowKey, profileWindow);
+	makeDraggable(profileWindow, titlebar);
+	if (resizeHandle) {
+		makeResizable(profileWindow, resizeHandle);
+	}
+	closeButton.addEventListener("click", () => {
+		profileWindow.remove();
+		openProfiles.delete(windowKey);
+	});
+	profileWindow.addEventListener("pointerdown", () => bringToFront(profileWindow));
+	bringToFront(profileWindow);
+	return profileWindow;
+}
+
+function openProfile(memberButton) {
+	const memberName = memberButton.dataset.member;
+	const profilePath = memberButton.dataset.profile;
+	const existingWindow = openProfiles.get(memberName);
+
+	if (existingWindow) {
+		bringToFront(existingWindow);
+		return;
+	}
+
 	const content = document.createElement("div");
 	content.className = "profile-content";
-
-	const resizeHandle = document.createElement("button");
-	resizeHandle.className = "window-resize-handle";
-	resizeHandle.type = "button";
-	resizeHandle.setAttribute("aria-label", `Изменить размер окна профиля ${memberName}`);
-	resizeHandle.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown ArrowLeft ArrowRight");
-	resizeHandle.title = "Тянуть для изменения размера; стрелки уменьшают или увеличивают";
+	let frame;
 
 	if (profilePath) {
-		const frame = document.createElement("iframe");
+		frame = document.createElement("iframe");
 		frame.src = profilePath;
 		frame.title = `Профиль ${memberName}`;
 		content.append(frame);
-		frame.addEventListener("focus", () => bringToFront(profileWindow));
 	} else {
 		const unavailable = document.createElement("p");
 		unavailable.className = "profile-unavailable";
@@ -192,26 +235,67 @@ function openProfile(memberButton) {
 		content.append(unavailable);
 	}
 
-	profileWindow.append(titlebar, content, resizeHandle);
-	desktop.append(profileWindow);
-
-	const mainBounds = mainWindow.getBoundingClientRect();
-	const offset = openProfiles.size * 44;
-	const left = Math.min(mainBounds.left + 38, window.innerWidth - profileWindow.offsetWidth - 8);
-	const top = Math.min(mainBounds.top + 160 + offset, window.innerHeight - profileWindow.offsetHeight - 8);
-	profileWindow.style.left = `${Math.max(8, left)}px`;
-	profileWindow.style.top = `${Math.max(8, top)}px`;
-
-	openProfiles.set(memberName, profileWindow);
-	makeDraggable(profileWindow, titlebar);
-	makeResizable(profileWindow, resizeHandle);
-	closeButton.addEventListener("click", () => {
-		profileWindow.remove();
-		openProfiles.delete(memberName);
-	});
-	profileWindow.addEventListener("pointerdown", () => bringToFront(profileWindow));
-	bringToFront(profileWindow);
+	const profileWindow = openManagedWindow(memberName, memberName, `Профиль ${memberName}`, content);
+	frame?.addEventListener("focus", () => bringToFront(profileWindow));
 }
+
+function openWelcomeImage() {
+	const windowKey = "adapt11ve-welcome-image";
+	const existingWindow = openProfiles.get(windowKey);
+
+	if (existingWindow) {
+		bringToFront(existingWindow);
+		return;
+	}
+
+	const content = document.createElement("div");
+	content.className = "profile-content";
+	const image = document.createElement("img");
+	image.className = "profile-window-image";
+	image.src = "./assets/welcome.png";
+	image.alt = "хай птс";
+	content.append(image);
+
+	openManagedWindow(
+		windowKey,
+		"хай птс",
+		"Изображение хай птс",
+		content,
+		{
+			resizable: false,
+			windowClass: "profile-window welcome-image-window",
+			center: true
+		}
+	);
+}
+
+window.addEventListener("message", (event) => {
+	const isSameOrigin = event.origin === window.location.origin
+		|| (window.location.protocol === "file:" && event.origin === "null");
+	if (!isSameOrigin) {
+		return;
+	}
+
+	if (event.data?.type === "open-welcome-image") {
+		const adaptWindow = openProfiles.get("adapt11ve");
+		const frame = adaptWindow?.querySelector("iframe");
+		if (event.source === frame?.contentWindow) {
+			openWelcomeImage();
+		}
+		return;
+	}
+
+	if (event.data?.type === "unlock-antisosalbot") {
+		const bduidanWindow = openProfiles.get(".bduidan");
+		const frame = bduidanWindow?.querySelector("iframe");
+		if (event.source !== frame?.contentWindow) {
+			return;
+		}
+
+		rememberAntisosalbotUnlock();
+		openProfile(showAntisosalbotAvatar());
+	}
+});
 
 document.querySelectorAll(".member-button").forEach((button) => {
 	button.addEventListener("click", () => openProfile(button));
@@ -241,6 +325,8 @@ const SQUAD_DISCORD_IDS = {
 	Lozka_Dani: "964802122644353085",
 	skest357: "1011409931984977981",
 	flickich_: "889075557583695892",
+	adapt11ve: "747837833871360100",
+	antisosalbot: "1359192513319010344",
 };
 
 const WORKER_BASE = "https://discordavatar.p1skatryas1337" + ".workers.dev/avatar/";
@@ -275,3 +361,49 @@ function loadDiscordAvatars() {
 }
 
 loadDiscordAvatars();
+
+function showAntisosalbotAvatar() {
+	const existingAvatar = document.getElementById("antisosalbot-avatar");
+	if (existingAvatar) {
+		return existingAvatar;
+	}
+
+	const avatar = document.createElement("button");
+	avatar.className = "member-button bot-avatar";
+	avatar.id = "antisosalbot-avatar";
+	avatar.type = "button";
+	avatar.dataset.member = "antisosalbot";
+	avatar.dataset.profile = "antisosalbot.html";
+	avatar.dataset.discordId = SQUAD_DISCORD_IDS.antisosalbot;
+	avatar.setAttribute("aria-label", "Открыть профиль antisosalbot");
+
+	const image = document.createElement("img");
+	image.className = "member-avatar";
+	image.alt = "antisosalbot";
+	image.src = `${WORKER_BASE}${SQUAD_DISCORD_IDS.antisosalbot}`;
+	avatar.append(image);
+	avatar.addEventListener("click", () => openProfile(avatar));
+	document.getElementById("legend-avatars").append(avatar);
+	return avatar;
+}
+
+function hasAntisosalbotUnlock() {
+	if (window.location.protocol === "file:") {
+		return localStorage.getItem("antisosalbot-unlocked") === "1";
+	}
+
+	return document.cookie.split(";").some((cookie) => cookie.trim() === "antisosalbot-unlocked=1");
+}
+
+function rememberAntisosalbotUnlock() {
+	if (window.location.protocol === "file:") {
+		localStorage.setItem("antisosalbot-unlocked", "1");
+		return;
+	}
+
+	document.cookie = "antisosalbot-unlocked=1; max-age=315360000; path=/; SameSite=Lax";
+}
+
+if (hasAntisosalbotUnlock()) {
+	showAntisosalbotAvatar();
+}

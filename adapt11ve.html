@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="css/members.css">
+	<title>adapt11ve</title>
+</head>
+<body>
+	<div class="profile-page">
+		<header>
+			<h1>Информация о adapt11ve</h1>
+		</header>
+		<main>
+			<p>adapt11ve (Даниил) - Главный любитель фурри и линукса. дота игрок на <button class="profile-popup-trigger" id="open-welcome-image" type="button">хай птс</button>. Лень стримить. Любит кроликов</p>
+			<nav aria-label="Ссылки adapt11ve">
+				<ul class="profile-links">
+					<li class="stream_buttons">
+						<a target="_blank" rel="noopener noreferrer" href="https://www.twitch.tv/adapt11ve_">
+							<img src="./assets/icons/internet/Twitch.svg" alt="">
+							<span>Twitch</span>
+							<img src="./assets/icons/open.svg" alt="Открыть в новой вкладке">
+						</a>
+					</li>
+					<li class="stream_buttons">
+						<a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/id/TlGERSHARK">
+							<img src="./assets/icons/internet/steam.svg" alt="">
+							<span>Steam</span>
+							<img src="./assets/icons/open.svg" alt="Открыть в новой вкладке">
+						</a>
+					</li>
+				</ul>
+			</nav>
+		</main>
+	</div>
+	<script>
+		const targetOrigin = window.location.protocol === "file:" ? "*" : window.location.origin;
+		document.getElementById("open-welcome-image").addEventListener("click", () => {
+			window.parent.postMessage({ type: "open-welcome-image" }, targetOrigin);
+		});
+	</script>
+</body>
+</html>

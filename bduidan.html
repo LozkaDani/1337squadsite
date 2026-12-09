@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="css/members.css">
+	<title>bduidan</title>
+</head>
+<body>
+	<div class="profile-page">
+		<header>
+			<h1>Информация о bduidan</h1>
+		</header>
+		<main>
+			<p>bduidan (Александр) - Реальный программист на C++, JavaScript, TypeScript. Самый прирожденный линуксоид. Был самым старшим участником (вероятно) Сильно активничал в чате, часто помогал, после того как он ушел, чат стал менее активным. Создатель <button class="profile-popup-trigger" id="open-antisosalbot" type="button">antisosalbot</button>, его тоже не стало.</p>
+			<nav aria-label="Ссылки bduidan">
+				<ul class="profile-links">
+					<li class="stream_buttons">
+						<a target="_blank" rel="noopener noreferrer" href="https://github.com/Alex9600t">
+							<img src="./assets/icons/internet/GitHub.svg" alt="">
+							<span>GitHub</span>
+							<img src="./assets/icons/open.svg" alt="Открыть в новой вкладке">
+						</a>
+					</li>
+					<li class="stream_buttons">
+						<a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/id/bduidan/">
+							<img src="./assets/icons/internet/steam.svg" alt="">
+							<span>Steam</span>
+							<img src="./assets/icons/open.svg" alt="Открыть в новой вкладке">
+						</a>
+					</li>
+					<li class="stream_buttons">
+						<a target="_blank" rel="noopener noreferrer" href="https://www.twitch.tv/bduidan">
+							<img src="./assets/icons/internet/Twitch.svg" alt="">
+							<span>Twitch</span>
+							<img src="./assets/icons/open.svg" alt="Открыть в новой вкладке">
+						</a>
+					</li>
+					<li class="stream_buttons">
+						<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@bduidan">
+							<img src="./assets/icons/internet/YouTube.svg" alt="">
+							<span>Youtube</span>
+							<img src="./assets/icons/open.svg" alt="Открыть в новой вкладке">
+						</a>
+					</li>
+				</ul>
+			</nav>
+		</main>
+	</div>
+	<script>
+		const targetOrigin = window.location.protocol === "file:" ? "*" : window.location.origin;
+		document.getElementById("open-antisosalbot").addEventListener("click", () => {
+			window.parent.postMessage({ type: "unlock-antisosalbot" }, targetOrigin);
+		});
+	</script>
+</body>
+</html>

@@ -380,6 +380,13 @@ text-align: center;
 	min-height: 200px;
 }
 
+.welcome-image-window {
+	width: min(640px, calc(100vw - 24px));
+	height: min(450px, calc(100dvh - 24px));
+	min-width: min(280px, calc(100vw - 24px));
+	min-height: min(200px, calc(100dvh - 24px));
+}
+
 .profile-content {
 	flex: 1;
 	min-height: 0;
@@ -392,6 +399,13 @@ text-align: center;
 	height: 100%;
 	border: 0;
 	background: #f1f1f1;
+}
+
+.profile-window-image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
 }
 
 .profile-unavailable {
@@ -430,6 +444,11 @@ text-align: center;
 		height: min(340px, calc(100dvh - 160px));
 		min-width: min(280px, calc(100vw - 24px));
 		min-height: min(200px, calc(100dvh - 24px));
+	}
+
+	.welcome-image-window {
+		width: calc(100vw - 24px);
+		height: calc(100dvh - 24px);
 	}
 
 	.window-title {
@@ -472,6 +491,13 @@ text-align: center;
 	padding: 10px 14px !important;
 }
 
+#background2 .legend-avatars {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 12px;
+}
+
 #background2 .legend-avatar-glow {
 	position: relative !important;
 	flex: 0 0 46px !important;
@@ -485,6 +511,31 @@ text-align: center;
 	cursor: pointer;
 	overflow: visible !important;
 	z-index: 1;
+}
+
+#background2 .bot-avatar {
+	display: grid;
+	flex: 0 0 46px;
+	width: 46px;
+	height: 46px;
+	min-height: 46px;
+	place-items: center;
+	overflow: hidden;
+	padding: 0;
+	background: #555759;
+	border: 1px solid #6c6e70;
+	border-image: none;
+	cursor: pointer;
+}
+
+#background2 .bot-avatar:hover {
+	border-color: #e6c35c;
+}
+
+#background2 .bot-avatar .member-avatar {
+	width: 100%;
+	height: 100%;
+	border: 0;
 }
 
 /* Статичный янтарный ореол (rareglow2.png) */
