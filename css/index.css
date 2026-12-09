@@ -1,142 +1,629 @@
-@import url('https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&family=Pacifico&display=swap');
-.pacifico-regular {
-  font-family: "Pacifico", cursive;
-  font-weight: 400;
-  font-style: normal;
+:root {
+	--derma-title: #ffffff;
+	--derma-button-text: #525252;
+	--derma-tab-text: #ffffff;
+	--derma-tab-text-inactive: #ffffff;
+	--derma-label-text: #e6e6e6;
 }
 
-
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+	box-sizing: border-box;
+}
+
+html,
+body {
+	width: 100%;
+	min-height: 100%;
+	margin: 0;
 }
 
 body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-	
+	overflow: hidden;
+	background: #303438 url("../assets/background/3dsky.jpg") center / cover fixed no-repeat; /* потом секретка с r_3dsky 0 */
+	color: #292b2d;
+	font: 14px Tahoma, Arial, sans-serif;
 }
 
-.background {
-	background-image: url('../assets/background/background.jpg');
-	background-size: cover;
-	background-attachment: fixed;
-	width: 100%;
-    margin: 0;
-    padding: 0;
-	padding-bottom: 200px;
-	
+button {
+	font: inherit;
 }
 
-
-
-#members h2 {
-	text-align: center;
-	padding-top: 12px;
-    letter-spacing: 3px;
-	color: gray;
-	
+[hidden] {
+	display: none !important;
 }
 
-#members button {
-	padding-left: 200px;
-	padding-right: 200px;
-	font-size: 30px;
-	margin: 0px 150px;
+.desktop {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+}
+
+/* Рамка окна: window.png (127x127), slice 24 top, 8 right, 8 bottom, 8 left */
+.derma-window {
+	position: fixed;
 	display: flex;
-    background-color: #F9F6EE;
-    border-radius: 8px;
-    padding: 6px;
-    margin: 12px 150px;
-
-    border: 1px solid #E5E7EB;
-    box-shadow: 0px 0px 0px 0px rgb(0 0 0 / 0%);
-	display: block; /* Превращает изображение в блочный элемент */
-	margin-left: auto; /* Выравнивает по центру */
-	margin-right: auto; /* Выравнивает по центру  */
+	flex-direction: column;
+	overflow: hidden;
+	pointer-events: auto;
+	padding: 24px 8px 8px;
+	background: none;
+	border: 0;
+	box-shadow: none;
 }
 
-#members button:hover {
-	background-color: #E5E7EB;
-	
+.derma-window::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	border-style: solid;
+	border-width: 24px 8px 8px 8px;
+	border-image: url("../assets/derma/window.png") 24 8 8 8 fill stretch;
 }
 
-#badudin h1 {
-	text-align: center;
-	padding-top: 15px;
-    letter-spacing: 3px;
-	color: gray;
+.main-window {
+	top: 50%;
+	left: 50%;
+	width: min(920px, calc(100vw - 32px));
+	height: min(600px, calc(100dvh - 32px));
+	transform: translate(-50%, -50%);
+	z-index: 10;
 }
 
-#background2 {
-	background-image: url('../assets/background/bduidan.jpg');
-	background-size: cover;
-	background-attachment: fixed;
+.window-resize-handle {
+	position: absolute;
+	right: 2px;
+	bottom: 2px;
+	z-index: 2;
+	width: 19px;
+	height: 19px;
+	padding: 0;
+	background: #a3a5a7;
+	border: 1px solid #686a6c;
+	cursor: nwse-resize;
+	touch-action: none;
 }
 
-#badudin {
-	padding-bottom: 560px;
-	width: 100%;
+.window-resize-handle::before {
+	position: absolute;
+	right: 3px;
+	bottom: 3px;
+	width: 7px;
+	height: 7px;
+	border-right: 2px solid #4d4f51;
+	border-bottom: 2px solid #4d4f51;
+	content: "";
+}
+
+.window-resize-handle:hover {
+	background: #d0d1d2;
+}
+
+.window-resize-handle:focus-visible {
+	outline: 2px solid #f0f0f0;
+	outline-offset: -3px;
+}
+
+/* Заголовок: лежит поверх верхних 24px рамки, поэтому уходит в padding окна */
+.window-titlebar {
+	display: flex;
+	flex: 0 0 24px;
+	align-items: center;
+	justify-content: space-between;
+	min-width: 0;
+	height: 24px;
+	margin: -24px -8px 0;
+	padding: 0 4px 0 10px;
+	background: none;
+	cursor: move;
+	touch-action: none;
+	user-select: none;
+}
+
+.window-title {
+	overflow: hidden;
 	margin: 0;
-	padding-top: 0;
-
+	color: var(--derma-title);
+	font-size: 13px;
+	font-weight: 400;
+	letter-spacing: 0;
+	white-space: nowrap;
+	text-overflow: ellipsis;
 }
 
-#badudin button {
-	padding-left: 200px;
-	padding-right: 200px;
-	font-size: 30px;
-	margin: 0px 150px;
+.window-controls {
 	display: flex;
-    background-color: #F9F6EE;
-    border-radius: 8px;
-    padding: 6px;
-    margin: 0px;
-
-    border: 1px solid #E5E7EB;
-    box-shadow: 0px 0px 0px 0px rgb(0 0 0 / 0%);
-	display: block; 
-	margin-left: auto; 
-	margin-right: auto; 
-	margin-top: 200px;
-
+	align-items: flex-start;
+	gap: 0;
+	height: 24px;
 }
 
-#badudin button:hover {
-	background-color: #E5E7EB;
-	
+
+.window-control {
+	width: 31px;
+	height: 24px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: transparent;
+	font-size: 0;
+	background-color: transparent;
+	background-repeat: no-repeat;
+	background-size: 31px 24px;
+	cursor: pointer;
+}
+
+.window-controls .window-control:nth-child(1) {
+	background-image: url("../assets/derma/mini.png");
+}
+
+.window-controls .window-control:nth-child(2) {
+	background-image: url("../assets/derma/maxi.png");
+}
+
+.inactive-control:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.close-control {
+	background-image: url("../assets/derma/close.png");
+}
+
+.close-control:hover {
+	background-image: url("../assets/derma/close_hover.png");
+}
+
+.close-control:active {
+	background-image: url("../assets/derma/close_down.png");
+}
+
+.window-content {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 0;
+	padding: 4px 0 0;
+	background: none;
+}
+
+.tab-strip {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex: 0 0 auto;
+	align-items: flex-end;
+	gap: 0;
+	padding: 0;
+	margin: 0;
+	border: 0;
+}
+
+.derma-tab {
+	position: relative;
+	display: flex;
+	align-items: center;
+	height: 20px;
+	margin: 0 -1px 0 0;
+	padding: 0 6px 1px;
+	font-size: 11px;
+	color: var(--derma-tab-text-inactive);
+	background: none;
+	border-style: solid;
+	border-width: 6px 6px 0 6px;
+	border-image: url("../assets/derma/tab_inactive.png") 6 6 6 6 fill stretch;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.derma-tab:hover {
+	color: var(--derma-tab-text);
+}
+
+.derma-tab.active-tab {
+	z-index: 3;
+	height: 23px;
+	margin-bottom: -2px;
+	padding-bottom: 4px;
+	color: var(--derma-tab-text);
+	border-image: url("../assets/derma/tab_active.png") 8 6 6 8 fill stretch;
+}
+
+.tab-panel {
+	position: relative;
+	z-index: 1;
+	flex: 1;
+	min-height: 0;
+	margin-top: -1px;
+	overflow: auto;
+	background: none;
+	border-style: solid;
+	border-width: 8px;
+	border-image: url("../assets/derma/tab_control.png") 8 fill stretch;
+}
+
+.members-panel {
+	display: flex;
+	flex-direction: column;
+	padding: 20px 16px 10px;
+}
+
+#members {
+display: flex;
+justify-content: center;
+}
+
+.member-list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 7px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.member-button,
+.derma-button {
+	min-height: 31px;
+	padding: 0 11px;
+	color: var(--derma-button-text);
+	background: none;
+	border-style: solid;
+	border-width: 8px;
+	border-image: url("../assets/derma/button.png") 8 fill stretch;
+	cursor: pointer;
+}
+
+.member-button:hover,
+.derma-button:hover {
+	border-image-source: url("../assets/derma/button_hover.png");
+}
+
+.member-button:active,
+.derma-button:active {
+	border-image-source: url("../assets/derma/button_down.png");
+}
+
+.legacy-content {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	margin-top: auto;
+	padding-top: 28px;
 }
 
 #info {
-	
-    width: 450px;
-    background: rgba(50, 0, 0, 0.4);
-    padding: 40px;
-    text-align: center;
-    margin: auto;
-	margin-top: 30px;
-    color: white;
-    border-radius: 50px;	
-	
+width: min(450px, 100%);
+padding: 8px 12px;
+text-align: center;
+color: var(--derma-label-text);
+background: #555759;
+border: 1px solid #747679;
+box-shadow: inset 1px 1px 0 #696b6d, inset -1px -1px 0 #3f4143;
+}
+
+#info p,
+#mark p {
+margin: 0;
+}
+
+#background2 {
+width: min(450px, 100%);
+background: #686a6c url("../assets/background/bduidan.jpg") center 48% / cover no-repeat;
+border: 1px solid #6c6e70;
+}
+
+#badudin {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+padding: 7px 10px;
+background: rgb(55 57 59 / 68%);
+}
+
+#badudin h2 {
+margin: 0;
+color: #ededed;
+font-size: 13px;
+font-weight: 400;
+letter-spacing: 1px;
+}
+
+.pashalka {
+	cursor: pointer;
+}
+
+.pashalka:hover {
+	color: #fff;
+	text-decoration: underline;
+}
+
+.bduidan {
+	min-height: 26px;
+	padding: 3px 9px;
+	color: var(--derma-button-text);
+	background: none;
+	border-style: solid;
+	border-width: 8px;
+	border-image: url("../assets/derma/button.png") 8 fill stretch;
+	cursor: pointer;
+}
+
+.bduidan:hover {
+	border-image-source: url("../assets/derma/button_hover.png");
 }
 
 #mark {
-	position: fixed;
-	bottom: 0;
-	left: 0;
+color: #e4e4e4;
+font-size: 11px;
+text-align: center;
+}
+
+.coming-soon-panel {
+	display: grid;
+	place-items: center;
+}
+
+.coming-soon-panel p {
+	margin: 0;
+	color: #4a4c4e;
+}
+
+.profile-window {
+	width: min(440px, calc(100vw - 24px));
+	height: min(440px, calc(100dvh - 24px));
+	min-width: 280px;
+	min-height: 200px;
+}
+
+.welcome-image-window {
+	width: min(640px, calc(100vw - 24px));
+	height: min(450px, calc(100dvh - 24px));
+	min-width: min(280px, calc(100vw - 24px));
+	min-height: min(200px, calc(100dvh - 24px));
+}
+
+.profile-content {
+	flex: 1;
+	min-height: 0;
+	background: #f1f1f1;
+}
+
+.profile-content iframe {
+	display: block;
 	width: 100%;
-	text-align: center;
-	padding: 10px 0;
+	height: 100%;
+	border: 0;
+	background: #f1f1f1;
+}
+
+.profile-window-image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.profile-unavailable {
+	display: grid;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	place-items: center;
+	color: #454749;
+	background: #c5c6c8;
+}
+
+.closed-screen {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	color: #f0f0f0;
+	background: rgb(35 37 39 / 86%);
+}
+
+.closed-screen p {
+	margin: 0;
+}
+
+@media (max-width: 600px) {
+	.main-window {
+		width: calc(100vw - 24px);
+		height: calc(100dvh - 24px);
+	}
+
+	.profile-window {
+		height: min(340px, calc(100dvh - 160px));
+		min-width: min(280px, calc(100vw - 24px));
+		min-height: min(200px, calc(100dvh - 24px));
+	}
+
+	.welcome-image-window {
+		width: calc(100vw - 24px);
+		height: calc(100dvh - 24px);
+	}
+
+	.window-title {
+		font-size: 12px;
+	}
+
+	.members-panel {
+		padding: 16px 10px 8px;
+	}
+
+	.member-list {
+		gap: 6px;
+	}
+
+	.legacy-content {
+		padding-top: 20px;
+	}
+}
+
+.member-button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.member-avatar {
+	width: 18px;
+	height: 18px;
+	object-fit: cover;
+	border: 1px solid #3c3f41;
+	flex: 0 0 auto;
+}
+
+#background2.legend-card {
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	gap: 12px !important;
+	padding: 10px 14px !important;
+}
+
+#background2 .legend-avatars {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 12px;
+}
+
+#background2 .legend-avatar-glow {
+	position: relative !important;
+	flex: 0 0 46px !important;
+	width: 46px !important;
+	height: 46px !important;
+	padding: 0 !important;
+	/* Тёплая янтарная рамка и тень как в Steam */
+	border: 1px solid #ffb84e !important;
+	box-shadow: 0 0 3px 1px #ffb84eb3, 0 0 14px 1px #ff9d1c80;
+	animation: steam-rare-pulse 2.4s ease-in-out infinite alternate;
+	cursor: pointer;
+	overflow: visible !important;
+	z-index: 1;
+}
+
+#background2 .bot-avatar {
+	display: grid;
+	flex: 0 0 46px;
+	width: 46px;
+	height: 46px;
+	min-height: 46px;
+	place-items: center;
+	overflow: hidden;
+	padding: 0;
+	background: #555759;
+	border: 1px solid #6c6e70;
+	border-image: none;
+	cursor: pointer;
+}
+
+#background2 .bot-avatar:hover {
+	border-color: #e6c35c;
+}
+
+#background2 .bot-avatar .member-avatar {
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+/* Статичный янтарный ореол (rareglow2.png) */
+#background2 .legend-avatar-glow::before {
+	content: "";
+	position: absolute;
+	inset: -6px;
+	pointer-events: none;
+	/* Чистый золотой цвет Steam вместо белёсого фильтра */
+	background: #ffb84e;
+	-webkit-mask: url("../assets/icons/achievement/rareglow2.png") center / 100% 100% no-repeat;
+	mask: url("../assets/icons/achievement/rareglow2.png") center / 100% 100% no-repeat;
+	mix-blend-mode: screen;
+	opacity: 0.95;
+	z-index: 0;
+}
+
+/* Короткие янтарные лучи (rareglow1.png) */
+#background2 .legend-avatar-glow::after {
+	content: "";
+	position: absolute;
+	inset: -11px;
+	pointer-events: none;
+	background: radial-gradient(circle, #ffc66d 30%, #ff9d1c 70%, transparent 100%);
+	-webkit-mask: url("../assets/icons/achievement/rareglow1.png") center / 100% 100% no-repeat;
+	mask: url("../assets/icons/achievement/rareglow1.png") center / 100% 100% no-repeat;
+	mix-blend-mode: screen;
+	opacity: 0.85;
+	animation: steam-rare-spin 30s linear infinite;
+	z-index: 0;
+}
+
+#background2 .legend-avatar {
+	position: relative;
+	z-index: 2;
+	width: 100% !important;
+	height: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	object-fit: cover !important;
+	display: block !important;
 }
 
 
-#mark p {
-	color: white;
-	text-align: center;
-	font-family: "Pacifico";
-	opacity: 0.6;
-	margin: 0; /* Убираем стандартные отступы */
+@keyframes steam-rare-pulse {
+	0% {
+		border-color: #e6c35c !important;
+		box-shadow: 0 0 2px 1px #fff4a4b0, 0 0 10px 0 #ffd84e99;
+	}
+	100% {
+		border-color: #fff8c9 !important;
+		box-shadow: 0 0 3px 1px #fff4a4ff, 0 0 18px 2px #ffd84ef0;
+	}
+}
+
+@keyframes steam-rare-spin {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+.legend-title {
+	margin: 0;
+	font-size: 13px;
+	font-weight: bold;
+	color: #ffd666;
+	text-shadow: 1px 1px 1px #000;
+	letter-spacing: 0.5px;
+}
+
+.legend-desc {
+	margin: 2px 0 0;
+	font-size: 11px;
+	color: #c8c8c8;
+	text-shadow: 1px 1px 0 #000;
+}
+
+@keyframes steam-rare-glow {
+	0% {
+		box-shadow: 0 0 4px 0px rgba(235, 165, 30, 0.65), inset 0 0 3px rgba(255, 200, 80, 0.35);
+		border-color: #d99b26;
+	}
+	100% {
+		box-shadow: 0 0 14px 3px rgba(255, 205, 65, 0.95), inset 0 0 7px rgba(255, 230, 130, 0.75);
+		border-color: #ffd666;
+	}
 }
